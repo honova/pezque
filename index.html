@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pezque — Gadgets de cocina que no sabías que necesitabas</title>
+  <meta name="description" content="Descubre los gadgets más curiosos e innovadores para transformar tu forma de cocinar. Pezque, cocina de otra manera." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black: #0a0a0a;
+      --white: #fafafa;
+      --grey-light: #f4f4f2;
+      --grey-mid: #d4d4d0;
+      --grey-dark: #6b6b67;
+      --accent: #2d4a3e;
+      --accent-light: #e8f0ec;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--white);
+      color: var(--black);
+      line-height: 1.6;
+      font-size: 16px;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.25rem 6vw;
+      background: rgba(250, 250, 250, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--grey-mid);
+    }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--black);
+      text-decoration: none;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 2.5rem;
+    }
+
+    nav ul a {
+      text-decoration: none;
+      color: var(--grey-dark);
+      font-size: 0.875rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    nav ul a:hover { color: var(--black); }
+
+    .nav-cta {
+      background: var(--black) !important;
+      color: var(--white) !important;
+      padding: 0.5rem 1.25rem !important;
+      border-radius: 2rem !important;
+      text-transform: uppercase !important;
+    }
+
+    .nav-cta:hover { background: var(--accent) !important; color: var(--white) !important; }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 0 6vw;
+      padding-top: 5rem;
+      gap: 4rem;
+    }
+
+    .hero-text h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.5rem, 5vw, 4.5rem);
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-text h1 em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .hero-text p {
+      font-size: 1.1rem;
+      color: var(--grey-dark);
+      max-width: 42ch;
+      margin-bottom: 2.5rem;
+      line-height: 1.7;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background: var(--black);
+      color: var(--white);
+      padding: 0.875rem 2rem;
+      border-radius: 2rem;
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      display: inline-block;
+      color: var(--black);
+      padding: 0.875rem 2rem;
+      border-radius: 2rem;
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      border: 1.5px solid var(--grey-mid);
+      margin-left: 1rem;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--black);
+      transform: translateY(-2px);
+    }
+
+    .hero-visual {
+      position: relative;
+      height: 560px;
+      border-radius: 1.5rem;
+      overflow: hidden;
+      background: var(--grey-light);
+    }
+
+    .hero-visual-inner {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    /* Decorative kitchen illustration using CSS */
+    .kitchen-art {
+      position: relative;
+      width: 280px;
+      height: 280px;
+    }
+
+    .circle-big {
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      background: var(--accent-light);
+      position: absolute;
+    }
+
+    .circle-mid {
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      background: rgba(45, 74, 62, 0.12);
+      position: absolute;
+      top: 40px; left: 40px;
+    }
+
+    .icon-center {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 5rem;
+      line-height: 1;
+    }
+
+    .floating-tag {
+      position: absolute;
+      background: var(--white);
+      border-radius: 0.75rem;
+      padding: 0.75rem 1rem;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.1);
+      font-size: 0.8rem;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      white-space: nowrap;
+    }
+
+    .tag-1 { top: 20px; right: -20px; }
+    .tag-2 { bottom: 60px; left: -30px; }
+    .tag-3 { top: 50%; right: -40px; transform: translateY(-50%); }
+
+    .tag-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    /* ── STRIP ── */
+    .strip {
+      border-top: 1px solid var(--grey-mid);
+      border-bottom: 1px solid var(--grey-mid);
+      padding: 1.25rem 6vw;
+      overflow: hidden;
+      background: var(--grey-light);
+    }
+
+    .strip-inner {
+      display: flex;
+      gap: 4rem;
+      animation: scroll-strip 20s linear infinite;
+      width: max-content;
+    }
+
+    .strip-item {
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--grey-dark);
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      white-space: nowrap;
+    }
+
+    .strip-item::after {
+      content: '·';
+      color: var(--grey-mid);
+    }
+
+    @keyframes scroll-strip {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* ── PRODUCTOS ── */
+    #productos {
+      padding: 7rem 6vw;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 4rem;
+    }
+
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--grey-dark);
+      margin-bottom: 0.75rem;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+
+    .section-title em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .section-note {
+      font-size: 0.875rem;
+      color: var(--grey-dark);
+      max-width: 28ch;
+      text-align: right;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2rem;
+    }
+
+    .product-card {
+      cursor: default;
+      group: true;
+    }
+
+    .product-img {
+      aspect-ratio: 3/4;
+      background: var(--grey-light);
+      border-radius: 1rem;
+      margin-bottom: 1.25rem;
+      overflow: hidden;
+      position: relative;
+      transition: transform 0.3s;
+    }
+
+    .product-card:hover .product-img {
+      transform: translateY(-4px);
+    }
+
+    .product-emoji {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 4rem;
+    }
+
+    .product-badge {
+      position: absolute;
+      top: 1rem; left: 1rem;
+      background: var(--black);
+      color: var(--white);
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.6rem;
+      border-radius: 2rem;
+    }
+
+    .coming-soon-overlay {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      background: linear-gradient(to top, rgba(10,10,10,0.7) 0%, transparent 100%);
+      padding: 1.5rem 1rem 1rem;
+      color: var(--white);
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .product-card:hover .coming-soon-overlay {
+      opacity: 1;
+    }
+
+    .product-name {
+      font-size: 1rem;
+      font-weight: 500;
+      margin-bottom: 0.3rem;
+    }
+
+    .product-desc {
+      font-size: 0.85rem;
+      color: var(--grey-dark);
+      line-height: 1.5;
+    }
+
+    /* ── ABOUT ── */
+    #nosotros {
+      background: var(--black);
+      color: var(--white);
+      padding: 7rem 6vw;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: center;
+    }
+
+    .about-label {
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--grey-mid);
+      margin-bottom: 1.5rem;
+    }
+
+    #nosotros h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 3vw, 2.75rem);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      margin-bottom: 2rem;
+    }
+
+    #nosotros h2 em {
+      font-style: italic;
+      color: var(--grey-mid);
+    }
+
+    .about-text p {
+      color: var(--grey-mid);
+      font-size: 1rem;
+      line-height: 1.8;
+      margin-bottom: 1.25rem;
+    }
+
+    .about-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+
+    .stat {
+      border-top: 1px solid #2a2a2a;
+      padding-top: 1.5rem;
+    }
+
+    .stat-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem;
+      font-weight: 700;
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--grey-dark);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    /* ── NEWSLETTER ── */
+    #newsletter {
+      padding: 7rem 6vw;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+      border-top: 1px solid var(--grey-mid);
+    }
+
+    .newsletter-text .section-label { margin-bottom: 0.75rem; }
+
+    .newsletter-text h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 3vw, 2.75rem);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      margin-bottom: 1rem;
+    }
+
+    .newsletter-text h2 em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .newsletter-text p {
+      color: var(--grey-dark);
+      font-size: 1rem;
+      line-height: 1.7;
+    }
+
+    .newsletter-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .form-group label {
+      font-size: 0.8rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--grey-dark);
+    }
+
+    .form-group input {
+      padding: 0.875rem 1rem;
+      border: 1.5px solid var(--grey-mid);
+      border-radius: 0.5rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+      background: var(--white);
+      color: var(--black);
+      transition: border-color 0.2s;
+      outline: none;
+    }
+
+    .form-group input:focus {
+      border-color: var(--black);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .btn-submit {
+      background: var(--black);
+      color: var(--white);
+      padding: 0.875rem 2rem;
+      border: none;
+      border-radius: 0.5rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.875rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.2s;
+      margin-top: 0.5rem;
+    }
+
+    .btn-submit:hover { background: var(--accent); }
+
+    .form-note {
+      font-size: 0.75rem;
+      color: var(--grey-dark);
+    }
+
+    .success-msg {
+      display: none;
+      padding: 1rem;
+      background: var(--accent-light);
+      border-radius: 0.5rem;
+      font-size: 0.9rem;
+      color: var(--accent);
+      font-weight: 500;
+      text-align: center;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--grey-light);
+      border-top: 1px solid var(--grey-mid);
+      padding: 3rem 6vw 2rem;
+    }
+
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 3rem;
+    }
+
+    .footer-brand .logo { display: block; margin-bottom: 0.75rem; }
+
+    .footer-brand p {
+      font-size: 0.85rem;
+      color: var(--grey-dark);
+      max-width: 32ch;
+      line-height: 1.6;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 4rem;
+    }
+
+    .footer-col h4 {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+      color: var(--black);
+    }
+
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 0.6rem; }
+    .footer-col ul a {
+      font-size: 0.875rem;
+      color: var(--grey-dark);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-col ul a:hover { color: var(--black); }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 2rem;
+      border-top: 1px solid var(--grey-mid);
+      font-size: 0.8rem;
+      color: var(--grey-dark);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      #hero {
+        grid-template-columns: 1fr;
+        padding-top: 7rem;
+        min-height: auto;
+        padding-bottom: 4rem;
+      }
+
+      .hero-visual { height: 360px; }
+
+      .products-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .section-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+      }
+
+      .section-note { text-align: left; max-width: none; }
+
+      #nosotros, #newsletter {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+      }
+
+      .footer-top {
+        flex-direction: column;
+        gap: 2.5rem;
+      }
+
+      .footer-links {
+        flex-direction: column;
+        gap: 2rem;
+      }
+
+      nav ul { display: none; }
+    }
+
+    @media (max-width: 540px) {
+      .products-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .form-row { grid-template-columns: 1fr; }
+
+      .about-stats {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="logo">pez<span>que</span></a>
+    <ul>
+      <li><a href="#productos">Productos</a></li>
+      <li><a href="#nosotros">Nosotros</a></li>
+      <li><a href="#newsletter" class="nav-cta">Avísame</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-text">
+      <p style="font-size:0.75rem;font-weight:500;letter-spacing:0.15em;text-transform:uppercase;color:var(--grey-dark);margin-bottom:1rem;">
+        Cocina diferente ✦ Próximamente
+      </p>
+      <h1>
+        Los gadgets de cocina que <em>no sabías</em> que necesitabas
+      </h1>
+      <p>
+        Buscamos por el mundo los utensilios más curiosos, ingeniosos y raros para que cocinar deje de ser una obligación y se convierta en algo memorable.
+      </p>
+      <a href="#productos" class="btn-primary">Ver los gadgets</a>
+      <a href="#newsletter" class="btn-secondary">Avísame al abrir</a>
+    </div>
+
+    <div class="hero-visual">
+      <div class="hero-visual-inner">
+        <div class="kitchen-art">
+          <div class="circle-big"></div>
+          <div class="circle-mid"></div>
+          <div class="icon-center">🍳</div>
+        </div>
+        <div class="floating-tag tag-1">
+          <div class="tag-dot"></div>
+          Gadgets únicos en el mundo
+        </div>
+        <div class="floating-tag tag-2">
+          <div class="tag-dot"></div>
+          Envío a toda España
+        </div>
+        <div class="floating-tag tag-3">
+          <div class="tag-dot"></div>
+          Próxima apertura
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STRIP -->
+  <div class="strip">
+    <div class="strip-inner">
+      <span class="strip-item">Gadgets únicos</span>
+      <span class="strip-item">Cocina creativa</span>
+      <span class="strip-item">Herramientas insólitas</span>
+      <span class="strip-item">Próxima apertura</span>
+      <span class="strip-item">Envío a España</span>
+      <span class="strip-item">Selección curada</span>
+      <span class="strip-item">Gadgets únicos</span>
+      <span class="strip-item">Cocina creativa</span>
+      <span class="strip-item">Herramientas insólitas</span>
+      <span class="strip-item">Próxima apertura</span>
+      <span class="strip-item">Envío a España</span>
+      <span class="strip-item">Selección curada</span>
+    </div>
+  </div>
+
+  <!-- PRODUCTOS -->
+  <section id="productos">
+    <div class="section-header">
+      <div>
+        <p class="section-label">Selección</p>
+        <h2 class="section-title">Lo que está <em>por venir</em></h2>
+      </div>
+      <p class="section-note">Una muestra de lo que encontrarás cuando abramos la tienda</p>
+    </div>
+
+    <div class="products-grid">
+
+      <div class="product-card">
+        <div class="product-img">
+          <div class="product-emoji">🧄</div>
+          <div class="product-badge">Más buscado</div>
+          <div class="coming-soon-overlay">Pronto disponible</div>
+        </div>
+        <p class="product-name">Pelador de ajo sin manos</p>
+        <p class="product-desc">Solo mete el diente de ajo, aprieta y sale pelado al instante. Sin olor en los dedos.</p>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img">
+          <div class="product-emoji">🥑</div>
+          <div class="product-badge">Viral</div>
+          <div class="coming-soon-overlay">Pronto disponible</div>
+        </div>
+        <p class="product-name">Cortador de aguacate 3 en 1</p>
+        <p class="product-desc">Parte, deshuesa y trocea el aguacate perfectamente sin ensuciarte. Diseño de acero y bambú.</p>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img">
+          <div class="product-emoji">🌀</div>
+          <div class="coming-soon-overlay">Pronto disponible</div>
+        </div>
+        <p class="product-name">Espiralizador de verduras</p>
+        <p class="product-desc">Convierte cualquier calabacín, zanahoria o pepino en espaguetis. Sin electricidad, sin ruido.</p>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img">
+          <div class="product-emoji">🌡️</div>
+          <div class="product-badge">Premium</div>
+          <div class="coming-soon-overlay">Pronto disponible</div>
+        </div>
+        <p class="product-name">Termómetro de carne instantáneo</p>
+        <p class="product-desc">Lectura en 3 segundos. Sabe exactamente cuándo tu carne está en el punto perfecto.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="nosotros">
+    <div class="about-text">
+      <p class="about-label">Sobre Pezque</p>
+      <h2>Creemos que cocinar debería ser <em>extraordinario</em></h2>
+      <p>
+        Pezque nació de una pregunta simple: ¿por qué seguimos pelando ajos con los dedos cuando existe un gadget que lo hace en 2 segundos?
+      </p>
+      <p>
+        Nos obsesionamos con buscar los utensilios más ingeniosos del planeta: esos que ves y piensas "¿por qué no existía esto antes?". Los probamos, los seleccionamos y pronto te los traeremos directamente a casa.
+      </p>
+      <p>
+        No vendemos volumen. Vendemos sorpresa. Cada producto que encuentras aquí ha pasado por nosotros primero.
+      </p>
+    </div>
+
+    <div class="about-stats">
+      <div class="stat">
+        <div class="stat-number">+200</div>
+        <div class="stat-label">Gadgets analizados</div>
+      </div>
+      <div class="stat">
+        <div class="stat-number">18</div>
+        <div class="stat-label">Países explorados</div>
+      </div>
+      <div class="stat">
+        <div class="stat-number">0</div>
+        <div class="stat-label">Productos mediocres</div>
+      </div>
+      <div class="stat">
+        <div class="stat-number">∞</div>
+        <div class="stat-label">Ganas de cocinar</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section id="newsletter">
+    <div class="newsletter-text">
+      <p class="section-label">¿Quieres ser el primero?</p>
+      <h2>Aún no vendemos <em>nada.</em></h2>
+      <p>
+        Pero cuando lo hagamos, tú serás el primero en saberlo. Déjanos tu email y te avisamos el día que abramos la tienda. Sin spam, sin rollos. Solo el aviso que esperas.
+      </p>
+    </div>
+
+    <div>
+      <form class="newsletter-form" id="newsletterForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="nombre">Nombre</label>
+            <input type="text" id="nombre" placeholder="Tu nombre" required />
+          </div>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" placeholder="tu@email.com" required />
+          </div>
+        </div>
+        <button type="submit" class="btn-submit">Avísame cuando abráis 🎉</button>
+        <p class="form-note">Sin spam. Solo el aviso de apertura. Te damos de baja cuando quieras.</p>
+      </form>
+      <div class="success-msg" id="successMsg">
+        ¡Apuntado! 🎉 Te avisamos en cuanto abramos. Gracias por confiar en Pezque.
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="#" class="logo">pez<span>que</span></a>
+        <p>Los gadgets de cocina más curiosos del mundo, pronto en tu cocina.</p>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <h4>Navegación</h4>
+          <ul>
+            <li><a href="#productos">Productos</a></li>
+            <li><a href="#nosotros">Nosotros</a></li>
+            <li><a href="#newsletter">Avísame</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="#">Política de privacidad</a></li>
+            <li><a href="#">Aviso legal</a></li>
+            <li><a href="#">Cookies</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contacto</h4>
+          <ul>
+            <li><a href="mailto:hola@pezque.es">hola@pezque.es</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Pezque. Todos los derechos reservados.</span>
+      <span>Hecho con 🍳 en España</span>
+    </div>
+  </footer>
+
+  <script>
+    // Newsletter form
+    document.getElementById('newsletterForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      this.style.display = 'none';
+      document.getElementById('successMsg').style.display = 'block';
+    });
+
+    // Smooth reveal on scroll
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.product-card, .stat, .about-text, .newsletter-text').forEach(el => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(20px)';
+      el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+      observer.observe(el);
+    });
+  </script>
+
+</body>
+</html>
